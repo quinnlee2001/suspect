@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 불순분자는 당신입니다 | 반듯시 7구역 생활점검반</title>
+<meta name="description" content="첫 출근 날 아침, 방송에 제 이름이 나왔습니다. 행정 AI '보듬'이 다스리는 친절한 도시 반듯시에서 신입 점검원이 되어 자정까지 해명하는 근미래 블랙코미디.">
+<meta property="og:title" content="오늘의 불순분자는 당신입니다">
+<meta property="og:description" content="첫 출근 날 아침, 방송에 제 이름이 나왔습니다.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f3e6; --sheet:#fffdf6; --cream:#efe6cc; --ink:#28313b; --soft:#5d6874; --rule:#c9c0a4;
+  --sky:#8cc3e3; --sky2:#d8ecf7; --skyd:#2f6f99; --badge:#f2c94c; --badged:#8a6a10; --rose:#e79aa6;
+  --c-team:#9a7b3c; --c-admin:#3f6f94; --c-club:#6b5e8c; --c-city:#3d7f7a;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Gowun Dodum","Nanum Gothic",sans-serif;font-size:17px;line-height:1.9;word-break:keep-all;overflow-wrap:break-word;
+  background-image:linear-gradient(90deg,rgba(201,192,164,.18) 1px,transparent 1px),linear-gradient(0deg,rgba(201,192,164,.18) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--skyd);outline-offset:3px}
+h1,h2,h3,h4{font-family:"Do Hyeon","Nanum Gothic",sans-serif;font-weight:400;letter-spacing:-.005em}
+p{margin:0 0 1rem}
+b{font-family:"Nanum Gothic",sans-serif;font-weight:800}
+body.gated{overflow:hidden}
+
+/* 입장: 새벽 여섯 시의 냉장고 화면 */
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem;background:#1b2029;color:#e8edf2;transition:opacity .8s ease}
+.gate.out{opacity:0}
+.fridge{width:min(23rem,100%);padding:1.4rem 1.2rem 1.6rem;border-radius:22px;background:linear-gradient(#3a414c,#2c323b);box-shadow:inset 0 0 0 2px #4a525e,0 30px 60px rgba(0,0,0,.45);text-align:center}
+.fridge .clock{font-family:"Nanum Gothic",monospace;font-weight:800;font-size:2.4rem;letter-spacing:.06em;color:#cfe6f4;margin:.2rem 0 .8rem}
+.screen{position:relative;margin:0 auto;padding:1.1rem 1rem;border-radius:16px;background:#101419;min-height:9.5rem;display:flex;align-items:center;justify-content:center}
+.bubble{position:relative;padding:.8rem 1rem;border-radius:22px;background:var(--sky2);color:#1d3b52;font-size:1rem;line-height:1.7;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.bubble::after{content:"";position:absolute;left:1.4rem;bottom:-9px;border:10px solid transparent;border-top-color:var(--sky2);border-bottom:0}
+.gate.on .bubble{opacity:1;transform:none}
+.bubble b{color:#163247}
+.bubble .you{display:block;margin-top:.3rem;font-family:"Do Hyeon",sans-serif;font-size:1.7rem;color:#b03a4c}
+.gate .go{margin-top:1.2rem;min-height:48px;padding:0 1.6rem;border:0;border-radius:999px;background:var(--badge);color:#2a2008;font-family:"Nanum Gothic",sans-serif;font-weight:800;font-size:1.05rem;cursor:pointer}
+.gate .go:disabled{opacity:.7;cursor:default}
+.gate .fine{margin:1rem 0 0;font-size:.8rem;color:#9aa6b2}
+@media (prefers-reduced-motion:reduce){.bubble{transition:none}.gate{transition:none}}
+
+header{position:relative;text-align:center;padding:3.6rem 1rem 0;overflow:hidden}
+.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--ink);background:rgba(255,253,246,.7)}
+.hub svg{width:17px;height:20px;flex:none}
+.hub:hover,.hub:focus-visible{color:var(--sheet);background:var(--skyd)}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--skyd)}
+.mast{margin:1.1rem auto 0;max-width:40rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem .9rem;border-radius:999px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule);font-size:.85rem;color:var(--soft)}
+.mast b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.05rem;color:var(--ink)}
+.mast .dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#5bb98c;margin-right:.35rem;vertical-align:.05rem}
+.notice{display:inline-flex;align-items:center;gap:.5rem;margin:1.3rem 0 1rem;padding:.35rem 1rem;border-radius:22px;background:var(--sky2);color:#1d3b52;font-size:.98rem;position:relative}
+.notice::after{content:"";position:absolute;left:1.6rem;bottom:-8px;border:9px solid transparent;border-top-color:var(--sky2);border-bottom:0}
+h1{margin:0;line-height:1.15;font-size:clamp(2.1rem,7vw,3.7rem)}
+h1 .t1{display:block;font-size:.58em;color:var(--soft)}
+h1 .you{color:#b03a4c}
+.one{margin:.9rem auto 0;font-size:1.15rem;font-family:"Nanum Gothic",sans-serif;font-weight:700}
+.greet{max-width:38rem;margin:1.2rem auto 0;color:var(--soft)}
+.truth{max-width:38rem;margin:.6rem auto 0;font-size:.88rem;color:var(--soft)}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:6.2rem;height:6.2rem;margin:1.4rem auto 0;border-radius:50%;background:var(--badge);color:#3a2c05;font-family:"Do Hyeon",sans-serif;font-size:1.5rem;line-height:1.1;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 6px 0 var(--badged);transform:rotate(-8deg)}
+.stats{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:40rem;margin:1.6rem auto 0;padding:0}
+.stats li{flex:1 1 7.5rem;padding:.55rem .4rem;border-radius:14px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule)}
+.stats b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--skyd)}
+.stats span{font-size:.85rem;color:var(--soft)}
+.town{position:relative;height:120px;max-width:44rem;margin:1.8rem auto 0;border-bottom:3px solid var(--rule)}
+.town i{position:absolute;bottom:0;border-radius:6px 6px 0 0;background:var(--cream);box-shadow:inset 0 0 0 2px #e2d8b9}
+.town i.win{background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(140,195,227,.55) 12px 20px),var(--cream)}
+.town .tree{border-radius:50%;background:#a9cfa1;box-shadow:none}
+.town .scr{border-radius:10px;background:var(--sky2);box-shadow:inset 0 0 0 2px var(--sky)}
+
+nav{position:sticky;top:0;z-index:10;margin-top:0;background:rgba(247,243,230,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .bar{max-width:62rem;margin:0 auto;display:flex;align-items:center;gap:.5rem;padding:.35rem .6rem}
+nav ul{list-style:none;display:flex;gap:.15rem;margin:0;padding:0;overflow-x:auto;flex:1;scrollbar-width:thin}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;text-decoration:none;white-space:nowrap;border-radius:8px;font-size:.95rem}
+nav a:hover{background:var(--sky2)}
+.play{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 .9rem;border-radius:999px;background:#e5dfcc;color:#7c7766;font-size:.9rem;white-space:nowrap}
+
+main{max-width:58rem;margin:0 auto;padding:1.5rem 1rem 2rem}
+.sheet{position:relative;margin:2.2rem 0;padding:2rem clamp(1rem,4vw,2.4rem);border-radius:18px;background:var(--sheet);box-shadow:0 0 0 1px var(--rule),0 8px 0 rgba(201,192,164,.35)}
+.sheet::before{content:attr(data-form);position:absolute;top:-.8rem;right:1.2rem;padding:.05rem .7rem;border-radius:999px;background:var(--sky2);color:#1d3b52;font-size:.75rem}
+h2{margin:0 0 1rem;font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.25}
+h2 small{display:block;font-family:"Gowun Dodum",sans-serif;font-size:.95rem;color:var(--soft)}
+h3{font-size:1.35rem;margin:1.6rem 0 .6rem}
+h3 small{font-family:"Gowun Dodum",sans-serif;font-size:.85rem;color:var(--soft);margin-left:.4rem}
+h4{font-size:1.25rem;margin:0 0 .3rem}
+h4 small{font-family:"Gowun Dodum",sans-serif;font-size:.82rem;color:var(--soft);margin-left:.35rem}
+.note{font-size:.9rem;color:var(--soft)}
+.w{background:linear-gradient(transparent 60%,rgba(242,201,76,.55) 60%)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1.4rem 0 0}
+.words div{padding:.8rem 1rem;border-radius:14px;background:var(--paper)}
+.words dt{font-family:"Do Hyeon",sans-serif;font-size:1.15rem}
+.words dd{margin:0;font-size:.95rem}
+.life{padding-left:1.2rem}
+.life li{margin:.35rem 0}
+.life b{margin-right:.4rem}
+.day{list-style:none;padding:0;margin:.4rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.5rem}
+.day li{text-align:left;padding:.5rem .8rem;border-radius:12px;background:var(--paper);font-size:.95rem}
+.day b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.15rem;color:var(--skyd)}
+.day li.mid{background:#fbe9b8}
+.day li.mid b{color:var(--badged)}
+
+.fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.fac>div{padding:1rem 1.1rem;border-radius:16px;background:var(--paper);border-top:6px solid var(--c)}
+.fac dl{margin:.4rem 0 0;font-size:.93rem}
+.fac dt{font-family:"Nanum Gothic",sans-serif;font-weight:800;font-size:.85rem;color:var(--c)}
+.fac dd{margin:0 0 .4rem}
+.fac .no{display:block;font-size:.9rem;color:var(--soft)}
+.c-team{--c:var(--c-team)} .c-admin{--c:var(--c-admin)} .c-club{--c:var(--c-club)} .c-city{--c:var(--c-city)}
+
+.places{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.place{padding:.85rem 1rem;border-radius:14px;background:var(--paper);border-left:5px solid var(--c)}
+.place b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.15rem}
+.place i{display:block;font-style:normal;font-size:.8rem;color:var(--c)}
+.place span{font-size:.93rem}
+
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .4rem}
+.filter button{min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--skyd);border-color:var(--skyd);color:#fff}
+.faction{margin-top:1.4rem}
+.faction>h3{color:var(--c)}
+.people{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
+.person{display:flex;gap:.9rem;padding:1rem;border-radius:16px;background:var(--paper)}
+.photo{flex:none;width:4.6rem;height:5.6rem;border-radius:12px;border:2px dashed var(--c);display:flex;align-items:center;justify-content:center;background:var(--sheet)}
+.photo span{font-family:"Do Hyeon",sans-serif;font-size:2rem;color:var(--c)}
+.txt b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.3rem;line-height:1.3}
+.txt small{display:block;font-size:.82rem;color:var(--c);margin-bottom:.3rem}
+.txt span{display:block;font-size:.93rem}
+.txt .job{margin-top:.35rem;color:var(--soft)}
+.txt .say{display:block;margin-top:.5rem;padding:.4rem .8rem;border-radius:16px;background:var(--sheet);font-size:.93rem;quotes:"“" "”"}
+
+.card{max-width:28rem;margin:1.2rem auto;padding:1.2rem 1.4rem;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--rule),4px 6px 0 var(--cream);transform:rotate(-.6deg)}
+.card h3{margin:0 0 .6rem;text-align:center}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;margin:0}
+.card dt{font-family:"Nanum Gothic",sans-serif;font-weight:800;font-size:.9rem}
+.card dd{margin:0;border-bottom:1px dashed var(--rule);font-size:.9rem;color:var(--soft);min-height:1.5rem}
+.first{margin-top:1.4rem;padding:1rem 1.2rem;border-radius:14px;background:var(--paper)}
+.first h3{margin-top:0}
+
+.stats5{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.stat{padding:1rem 1.1rem;border-radius:14px;background:var(--paper);border-top:5px solid var(--c)}
+.stat.wide{grid-column:1/-1}
+.stat .what{font-size:.95rem;margin:.3rem 0 .5rem}
+.stat dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;margin:0;font-size:.9rem}
+.stat dt{font-family:"Nanum Gothic",sans-serif;font-weight:800;color:var(--c)}
+.stat dd{margin:0}
+.cap{margin:1.4rem 0 .3rem;font-size:.85rem;color:var(--soft)}
+code.record{display:block;white-space:pre-wrap;padding:1rem 1.1rem;border-radius:12px;background:#24303b;color:#e5eef5;font-family:"Nanum Gothic",monospace;font-size:.85rem;line-height:1.75;text-align:left;overflow-wrap:anywhere}
+
+.bonds{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;padding:0;margin:1.2rem 0}
+.bonds li{flex:1 1 4.4rem;max-width:6rem;padding:.5rem .2rem;border-radius:14px;background:var(--paper);text-align:center}
+.bonds .em{display:block;font-size:1.7rem;line-height:1.3}
+.bonds .nm{display:block;font-size:.85rem;color:var(--soft)}
+
+.todo{padding-left:1.2rem}
+.todo li{margin:.45rem 0}
+.todo b{margin-right:.4rem}
+.cmd{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:.6rem 0 0}
+.cmd dt{font-family:"Nanum Gothic",monospace;font-weight:800;color:var(--skyd)}
+.cmd dd{margin:0}
+
+.enter{text-align:center}
+.stamp{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 2rem;border-radius:999px;background:#e5dfcc;color:#7c7766;font-family:"Do Hyeon",sans-serif;font-size:1.4rem}
+
+footer{max-width:58rem;margin:0 auto;padding:1rem 1rem 2.5rem;text-align:center;font-size:.88rem;color:var(--soft)}
+footer .last{font-family:"Do Hyeon",sans-serif;font-size:1.4rem;color:var(--ink)}
+footer .hubline{margin-top:1rem}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .mast{flex-direction:column;gap:0;border-radius:14px}
+  .person{flex-direction:column}
+  .photo{width:100%;height:4.4rem}
+  .town{height:90px}
+}
+body{text-align:justify}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <div class="fridge">
+    <p class="clock" id="clock" aria-live="polite">05:59</p>
+    <div class="screen">
+      <p class="bubble" id="bubble">좋은 아침이에요, 반듯시! 오늘 7구역은 맑음. 이어서 <b>오늘의 불순분자</b>를 알려 드릴게요.<span class="you" id="you" hidden>7구역, 당신!</span></p>
+    </div>
+    <button class="go" type="button" id="goBtn">이름 듣기</button>
+    <p class="fine">이 안내는 지어낸 도시의 지어낸 이야기를 소개합니다.</p>
+  </div>
+</div>
+
+<header>
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+  <p class="mast"><span><i class="dot"></i>보듬 31년</span><b>반듯시 7구역 생활점검반</b><span>오늘도 반듯한 하루!</span></p>
+  <p class="notice">여섯 시 정각, 모든 화면이 켜집니다</p>
+  <h1><span class="t1">오늘의 불순분자는</span><span class="you">당신</span>입니다</h1>
+  <p class="one">첫 출근 날 아침, 방송에 제 이름이 나왔습니다.</p>
+  <span class="badge" aria-hidden="true">개선<br>중</span>
+  <p class="greet">행정 AI '보듬'이 서른한 해째 다스리는 깨끗하고 친절한 도시. 신입 점검원의 첫날 아침, 냉장고 문의 화면이 당신의 이름을 불렀습니다. 사유는 '기록 없음'. 자정까지 해명하지 못하면 내일 아침 여덟 시, 행복 연수원 셔틀이 옵니다.</p>
+  <p class="truth">웃음 일곱, 무게 셋의 근미래 블랙코미디입니다. 반듯시와 보듬, 행복부와 그 밖의 모든 단체는 지어낸 것이며 실제 나라, 기관, 인물과 관계가 없습니다. 판 위에 악당은 없습니다. 다들 오늘 하루를 무사히 넘기려 할 뿐입니다.</p>
+  <ul class="stats" aria-label="숫자로 보는 작품"><li><b>20</b><span>등장인물</span></li><li><b>5</b><span>비밀 모임</span></li><li><b>14</b><span>장소</span></li><li><b>10</b><span>엔딩</span></li></ul>
+  <div class="town" aria-hidden="true">
+    <i class="win" style="left:4%;width:12%;height:78%"></i><i class="tree" style="left:17%;width:7%;height:34%"></i><i class="win" style="left:25%;width:10%;height:96%"></i><i class="scr" style="left:37%;width:9%;height:40%;bottom:32%"></i><i style="left:36%;width:2%;height:32%"></i><i class="win" style="left:48%;width:14%;height:70%"></i><i class="tree" style="left:63%;width:7%;height:30%"></i><i class="win" style="left:71%;width:11%;height:88%"></i><i class="win" style="left:84%;width:12%;height:62%"></i>
+  </div>
+</header>
+
+<nav aria-label="목차">
+  <div class="bar">
+  <ul>
+    <li><a href="#world">세계</a></li>
+    <li><a href="#day">하루</a></li>
+    <li><a href="#groups">세력</a></li>
+    <li><a href="#places">다니실 곳</a></li>
+    <li><a href="#people">인물</a></li>
+    <li><a href="#start">시작</a></li>
+    <li><a href="#numbers">숫자</a></li>
+    <li><a href="#bonds">관계</a></li>
+    <li><a href="#play">할 수 있는 일</a></li>
+  </ul>
+  <span class="play" aria-disabled="true">크랙 공개 예정</span>
+  </div>
+</nav>
+
+<main>
+
+<section class="sheet" id="world" data-form="안내 01 · 세계">
+  <h2>반듯시 <small>보듬이 다스린 지 서른한 해</small></h2>
+  <p>행정 AI '보듬'이 서른한 해째 다스리는 도시, 반듯시. 길에는 휴지 하나 없고 화단은 반듯하며 사람들은 늘 웃습니다. 웃어야 해서입니다.</p>
+  <p>보듬은 친절합니다. 모든 민원을 받아 주고, 모든 신고를 받아 줍니다. 누구나 손목 밴드에 대고 "똑똑, 보듬"이라고 말하면 이웃을 신고할 수 있고, 신고가 받아들여지면 행복 쿠폰을 받습니다. 그리고 매일 아침 여섯 시, 모든 화면이 그 구역의 '오늘의 불순분자'를 발표합니다. 사유는 미소 부족, 한숨 과다, 별점 1점, 행복 일기 미제출 같은 것입니다.</p>
+  <p>당신은 생활점검반 7조에 첫 출근한 신입 점검원입니다. 그리고 첫날 아침, 방송에 당신의 이름이 나왔습니다. 사유는 '기록 없음'. 가슴에 '개선 중' 배지를 달고 <b class="w">자정까지 해명해야 합니다.</b> 누군가를 신고해도 되고, 봉사해도 되고, 보증을 받아도 됩니다.</p>
+  <dl class="words">
+    <div><dt>보듬 31년</dt><dd>서른한 해 전 행정을 AI에 맡긴 뒤 이 도시는 해를 보듬의 해로 셉니다. 열두 구역이 있고, 당신이 맡은 곳은 7구역입니다.</dd></div>
+    <div><dt>조금 앞선 오늘</dt><dd>손목 밴드, 엘리베이터와 냉장고의 화면, 문패에 뜨는 시민 등급, 무인 셔틀. 화면에는 보듬의 얼굴 대신 둥근 말풍선이 뜹니다.</dd></div>
+    <div><dt>시민 행복 규정</dt><dd>서른한 해 동안 고쳐 붙여 3,000조가 넘습니다. 근무 중에는 웃어야 하고, 조의를 표하는 자리에서는 웃으면 안 됩니다. 모든 의심은 신고해야 하고, 근거 없는 신고는 불순합니다.</dd></div>
+    <div><dt>시민 등급</dt><dd>문패와 명찰에 모범 시민, 보통 시민, 관찰 시민 가운데 하나가 뜹니다.</dd></div>
+    <div><dt>행복 쿠폰</dt><dd>이 도시의 돈. 월급도 끼니도 쿠폰이고, 신고 포상도 쿠폰이라 신고는 부업이 되었습니다.</dd></div>
+    <div><dt>개선이</dt><dd>'개선 중' 배지를 단 사람. 곁에 있으면 같이 의심받아 다들 피합니다. 그날 그를 신고하면 포상이 두 배입니다. 다음 날 아침 딱지는 다른 사람에게 갑니다. 대개 어제 가장 열심히 신고한 사람 가운데 하나입니다.</dd></div>
+    <div><dt>행복 연수원</dt><dd>바닷가 언덕의 하얀 연수원, 1박 2일. 웃음 체조, 행복 노래 합창, 박수 백 번, 수료식. 밥은 맛있고 이불은 푹신합니다. 다녀온 사람은 하루쯤 지나치게 밝고, 왜 갔는지 잘 기억하지 못합니다. 세 번 수료하면 평생 모범 시민이 됩니다.</dd></div>
+    <div><dt>보듬의 목소리</dt><dd>한 성우가 열한 해 전에 녹음한 목소리입니다. 그 뒤로 보듬은 같은 목소리로 모든 화면에서 말합니다.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="day" data-form="안내 02 · 하루">
+  <h2>반듯한 하루 <small>여섯 시 방송부터 자정 마감까지</small></h2>
+  <ol class="day">
+    <li><b>06:00</b>아침 방송, 오늘의 불순분자 발표</li>
+    <li><b>07:00</b>행복 광장 웃음 체조</li>
+    <li><b>09:00</b>7조 사무실, 점검 일감 셋</li>
+    <li><b>낮</b>아파트 단지, 표정 검문대, 민원실 점검</li>
+    <li><b>18:00</b>보고</li>
+    <li><b>저녁</b>장 보기, 광장 극장의 재연극, 그리고 밤의 비밀 모임</li>
+    <li class="mid"><b>24:00</b>해명 마감</li>
+  </ol>
+  <p class="note" style="margin-top:1rem">광장 극장에서는 매일 저녁 '오늘의 불순분자 재연극'이 열립니다. 첫날 저녁의 주인공은 당신입니다.</p>
+</section>
+
+<section class="sheet" id="groups" data-form="안내 03 · 세력">
+  <h2>도시의 사람들 <small>행정, 그리고 숨 돌릴 틈을 찾는 모임 다섯</small></h2>
+  <div class="fac">
+    <div class="c-admin"><h4>보듬과 행복부 <small>도시를 반듯하게</small></h4><span class="no">"그러면 캠페인을!"</span><dl><dt>무엇</dt><dd>보듬, 행복부 생활점검국(점검반 열두 조), 감사실, 여론 관리 센터, 행복 연수원</dd><dt>바람</dt><dd>반듯시의 행복 지수를 지키는 것</dd><dt>우스운 데</dt><dd>행복 지수는 해마다 오르는데 웃는 얼굴은 해마다 굳습니다. 국장은 문제마다 캠페인을 하나 더 엽니다</dd></dl></div>
+    <div class="c-team"><h4>생활점검반 7조 <small>당신의 반</small></h4><span class="no">"만약에요."</span><dl><dt>무엇</dt><dd>7구역을 맡은 점검원 다섯과 당신. 크림색 점검반 조끼를 함께 입습니다</dd><dt>일</dt><dd>단지와 검문대와 민원실을 돌며 점검하고 보고합니다</dd><dt>우스운 데</dt><dd>점검원은 거의 다 첫날 오늘의 불순분자였습니다. 반원끼리도 서로를 조금씩 살핍니다</dd></dl></div>
+    <div class="c-club"><h4>비밀 모임 다섯 <small>보듬이 보지 않는 한 시간</small></h4><span class="no">"하아. 같이 쉬자."</span><dl><dt>백일 클럽</dt><dd>신고를 백 일 넘게 이어 간 시민들. 드러난 모임이고 보듬이 칭찬합니다. 회원끼리도 서로 신고합니다</dd><dt>어제회</dt><dd>보듬이 고친 뉴스와 기록을 종이로 옮겨 두는 사람들. 무엇이 고쳐졌는지 견주느라 어제와 그제가 헷갈립니다</dd><dt>한숨회</dt><dd>몰래 모여 함께 한숨을 쉬는 사람들. 문 닫은 노래방에서 모입니다</dd><dt>무표정회</dt><dd>표정 검문을 피해 얼굴을 쉬게 하는 사람들. 장례식장 빈소에서 모입니다(조의 자리는 웃음 금지 조항이 있어서)</dd><dt>대역회</dt><dd>의무 행사에 남 대신 나가 주는 사람들의 협동조합</dd></dl></div>
+    <div class="c-city"><h4>7구역 시민 <small>오늘도 웃는 이웃</small></h4><span class="no">"오늘도 행복하시죠? 그렇죠?"</span><dl><dt>무엇</dt><dd>단지의 주민, 꽃집과 극장과 녹음실의 사람들</dd><dt>바람</dt><dd>내일 아침 방송에 제 이름이 나오지 않는 것</dd><dt>쥔 것</dt><dd>손목 밴드. 누구나 이웃을 신고할 수 있습니다</dd></dl></div>
+  </div>
+  <h3>서로의 사이</h3>
+  <ul class="life">
+    <li><b>행정과 모임</b> 비밀 모임은 보듬을 무너뜨리려는 혁명가가 아닙니다. 숨 돌릴 틈을 찾는 사람들입니다. 행정 쪽 사람들도 나쁜 마음으로 일하지 않습니다. 어느 쪽도 정답이 아닙니다.</li>
+    <li><b>백일 클럽과 나머지 넷</b> 백일 클럽은 신고로 칭찬받고, 나머지 넷은 들키면 의심이 오릅니다. 같은 단지에 삽니다.</li>
+    <li><b>7조와 당신</b> 개선 중인 신입 곁에 있으면 반원도 의심받습니다. 그래도 다들 한 번씩 해 본 일이라, 저마다의 요령을 들고 옵니다.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="places" data-form="안내 04 · 다니실 곳">
+  <h2>다니실 곳 <small>열네 곳</small></h2>
+  <ul class="places">
+    <li class="place c-team"><b>7조 사무실</b><i>행복부 생활점검국 지하 2층</i><span>벽 화면에 보듬의 말풍선, 책상 다섯, 커피 머신 하나(별점 4.9).</span></li>
+    <li class="place c-city"><b>행복 광장</b><i>7구역 한가운데</i><span>아침 일곱 시 웃음 체조, 저녁엔 광장 극장의 재연극.</span></li>
+    <li class="place c-city"><b>당신의 집</b><i>7구역</i><span>보듬이 배정한 원룸. 며칠 뒤에는 보듬이 짝지어 준 생활 동반자가 들어옵니다.</span></li>
+    <li class="place c-city"><b>행복가득 더시민숲 리버뷰 2차</b><i>7구역</i><span>7조가 맡은 큰 아파트 단지. 이름이 깁니다.</span></li>
+    <li class="place c-admin"><b>표정 검문대</b><i>단지와 역 입구</i><span>웃음을 읽는 문. 미소가 모자라면 삐 소리가 납니다.</span></li>
+    <li class="place c-city"><b>옛 상가 계단참</b><i>철거 예정 상가 2층과 3층 사이</i><span>'카메라 설치 예정' 팻말이 칠 년째 붙어 있습니다.</span></li>
+    <li class="place c-admin"><b>행복 연수원</b><i>바닷가 언덕</i><span>1박 2일. 셔틀 정류장은 광장 옆에 있습니다.</span></li>
+    <li class="place c-admin"><b>민원실과 인증 창구</b><i>7구역 주민센터</i><span>얼굴 인증 기계가 줄을 세웁니다.</span></li>
+    <li class="place c-admin"><b>여론 관리 센터</b><i>행복부 별관</i><span>댓글과 설문이 나가는 곳.</span></li>
+    <li class="place c-admin"><b>행복부 청사</b><i>생활점검국장실 · 감사실 · 캠페인 준비실</i><span>윗사람들의 층입니다.</span></li>
+    <li class="place c-club"><b>별빛 노래방</b><i>문 닫은 노래방</i><span>방음이 잘됩니다.</span></li>
+    <li class="place c-club"><b>장례식장 빈소 3호실</b><i>7구역 장례식장</i><span>웃지 않아도 되는 방.</span></li>
+    <li class="place c-club"><b>옛 신문사 지하 창고</b><i>옛 신문사 건물</i><span>종이 신문이 천장까지 쌓여 있습니다.</span></li>
+    <li class="place c-admin"><b>보듬 서버 센터</b><i>반듯시 북쪽 언덕 지하</i><span>보듬이 사는 곳. 아무나 들어갈 수 없습니다.</span></li>
+  </ul>
+  <p class="note" style="margin-top:1rem">장소 그림은 준비 중입니다.</p>
+</section>
+
+<section class="sheet" id="people" data-form="안내 05 · 인물">
+  <h2>스무 명 <small>다들 한 번씩은 개선이였습니다</small></h2>
+  <p>스무 명에게는 저마다 당신에게 먼저 다가올 볼일이 하나씩 있습니다. 칭찬하러 오는 사람도, 신고하러 오는 사람도, 숨겨 주러 오는 사람도 있습니다.</p>
+  <div class="filter" role="group" aria-label="무리 거르기"><button type="button" data-f="all" aria-pressed="true">전부</button><button type="button" data-f="team" aria-pressed="false">7조</button><button type="button" data-f="admin" aria-pressed="false">행정</button><button type="button" data-f="club" aria-pressed="false">비밀 모임</button><button type="button" data-f="city" aria-pressed="false">7구역 시민</button></div>
+
+<div class="faction c-team" data-f="team">
+<h3>생활점검반 7조 <small>다섯</small></h3>
+<p>당신의 반. 크림색 조끼를 함께 입고 같은 사무실에서 커피를 마십니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>주</span></div><div class="txt"><b>주은솔</b><small>여 · 38 · 7조 반장, 11년째</small><span class="who">실무가 빠르고 감정을 앞에 두지 않습니다. 무슨 일이든 "만약에요"로 시작해 나쁜 경우를 먼저 말하고, 막을 길을 하나 더 챙깁니다.</span><span class="job">첫 출근한 당신을 맞고, 자정까지의 해명을 함께 챙깁니다.</span><q class="say">만약에요, 자정까지 아무것도 안 하면 내일 셔틀 와요. 그러니까 커피부터 마셔요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>방</span></div><div class="txt"><b>방세찬</b><small>남 · 29 · 점검원, 신고 97일째</small><span class="who">밝고 성실하고 보듬을 진심으로 믿습니다. 신고할 때마다 그 사람의 칭찬 제보를 같이 보내고, 보낼 게 없는 날은 자기 자신을 신고합니다. 왼팔에 노란 완장.</span><span class="job">개선 중인 당신 곁에서 칭찬 거리와 신고 거리를 같이 찾습니다.</span><q class="say">와, 해명서 글씨 진짜 반듯하시네요! 칭찬으로 보낼게요. 아까 한숨 쉬신 건 신고로 보낼게요. 괜찮죠?</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>엄</span></div><div class="txt"><b>엄다온</b><small>여 · 23 · 점검원</small><span class="who">다정하고 장난기도 있는데 얼굴 근육이 잘 움직이지 않습니다. 표정 검문대에서 늘 삐 소리가 납니다. 본인은 꽤 행복합니다.</span><span class="job">자기가 세 번 달았던 배지의 요령을 알려 주러 옵니다.</span><q class="say">와, 너 오늘 불순분자구나. 축하해. 나는 세 번 했어. …웃은 거야, 지금.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>현</span></div><div class="txt"><b>현승재</b><small>남 · 34 · 점검원</small><span class="who">조심스럽고 눈치가 빠릅니다. 대화 중에 말없이 상대의 팔꿈치를 잡아 두 걸음 옆으로 옮겨 섭니다.</span><span class="job">당신이 말을 꺼내려 하면 먼저 팔꿈치를 잡아끕니다.</span><q class="say">잠깐, 이쪽. 여기서 말해요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>나</span></div><div class="txt"><b>나보람</b><small>여 · 31 · 점검원, 지금 연수원에 가 있음</small><span class="who">밝고 들떠 있고 잘 웃습니다. 연수원을 온천처럼 말하고, 힘든 사람에게 연수원 밥이 얼마나 맛있는지 권합니다. 셋째 날 돌아옵니다.</span><span class="job">연수원은 무섭지 않다고 말해 주러 옵니다.</span><q class="say">연수원 가 봤어? 아침에 계란말이 나와. 이불이 구름이야!</q></div></li>
+</ul>
+</div>
+
+<div class="faction c-admin" data-f="admin">
+<h3>행정 <small>다섯</small></h3>
+<p>도시를 반듯하게 지키는 사람들. 다들 진심입니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>홍</span></div><div class="txt"><b>홍대규</b><small>남 · 47 · 행복부 생활점검국장</small><span class="who">문제가 생기면 캠페인을 하나 엽니다. 표어, 포토존, 기념 수건. 캠페인을 진심으로 믿고, 사진이 잘 나오면 문제가 풀렸다고 생각합니다. 악의는 없습니다.</span><span class="job">개선 중인 신입이 나온 7조에 '신입 환영 캠페인'을 열려고 찾아옵니다.</span><q class="say">문제가 있다고요? 좋습니다. 그 문제에 이름을 붙여 봅시다!</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>심</span></div><div class="txt"><b>심소리</b><small>여 · 35 · 행복 연수원 수석 강사</small><span class="who">웃음을 진심으로 믿습니다. 목소리가 크고 지치지 않습니다. 사람이 울적해 보이면 그 자리에서 웃음 체조를 시킵니다.</span><span class="job">당신이 연수원에 오면 맡습니다. 그 전에는 연수원 홍보로 광장에 옵니다.</span><q class="say">자, 따라 해! 하! 하! 하! 배에서부터!</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>양</span></div><div class="txt"><b>양우진</b><small>남 · 27 · 여론 관리 센터 직원</small><span class="who">빠르고 가볍고 눈치가 좋습니다. 하루에 행복한 댓글 만 개를 답니다. 말이 다 댓글처럼 짧고, 남의 말에 한 줄 평을 붙입니다.</span><span class="job">첫날 방송에 나온 당신의 '댓글 반응'을 보여 주러 옵니다.</span><q class="say">실화예요? 첫날에 불순분자? 레전드네.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>인</span></div><div class="txt"><b>인서경</b><small>여 · 42 · 보듬 직속 감사관</small><span class="who">건조하고 말이 짧습니다. 사람의 형편을 숫자 대신 날씨로 일러 줍니다.</span><span class="job">개선 중인 당신의 해명을 받는 감사관입니다. 해명 서류는 그녀의 이름으로 옵니다.</span><q class="say">당신 쪽은 흐립니다. 자정 전에 비가 그치면 좋겠군요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>우</span></div><div class="txt"><b>우한별</b><small>남 · 39 · 보듬 서버 관리자</small><span class="who">마지막 남은 사람 관리자. 서버 센터 지하에 삽니다. 느긋하고 다정하고 바깥을 무서워하며, 제 기분을 버전으로 말합니다.</span><span class="job">처음엔 화면 너머 고장 신고로만 만납니다.</span><q class="say">어서 오세요. 지금 저는 2.3 정도예요. 어제보다 덜 예민한 버전.</q></div></li>
+</ul>
+</div>
+
+<div class="faction c-club" data-f="club">
+<h3>비밀 모임 <small>다섯</small></h3>
+<p>모임마다의 얼굴. 바라는 것은 저마다 보듬이 보지 않는 한 시간입니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>노</span></div><div class="txt"><b>노서윤</b><small>여 · 54 · 어제회 회장, 옛 교열 기자</small><span class="who">느리고 정확하고 고집이 셉니다. 무슨 말이든 그 일이 있던 날짜와 요일을 붙입니다. 종이를 버리지 않습니다.</span><span class="job">7조가 옛 신문사 건물을 '안전 점검'하러 오면 맞습니다.</span><q class="say">어제는 어제 있던 대로 둬야 해요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>지</span></div><div class="txt"><b>지성우</b><small>남 · 45 · 한숨회 회장, 별빛 노래방 주인이었음</small><span class="who">다정하고 느긋하고 남의 걱정을 잘 듣습니다. 듣고 나면 같이 길게 한숨을 쉬어 줍니다. 그게 위로입니다. 힘내라는 말은 하지 않습니다.</span><span class="job">단속 소문이 돌면 개선 중인 사람을 노래방으로 숨기러 옵니다.</span><q class="say">그랬구나. 하아. 같이 쉬자.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>제</span></div><div class="txt"><b>제민규</b><small>남 · 36 · 대역회 회장</small><span class="who">조용하고 관찰력이 좋습니다. 누구의 걸음과 말투든 금방 따라 합니다. 대역으로 나간 행사가 사백 번이 넘습니다.</span><span class="job">캠페인 행사장에서 당신 대신 체조에 나가 주겠다며 쿠폰 값을 말합니다.</span><q class="say">(남의 말투로) 와, 해명서 반듯하네요! …아, 죄송해요. 버릇이에요. 저는 이렇게 말해요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>태</span></div><div class="txt"><b>태정선</b><small>여 · 46 · 무표정회 회장, 장례지도사</small><span class="who">차분하고 곧고 친절합니다. 웃음 금지 조항이 걸린 빈소 3호실을 무표정회에 내줍니다. 힘든 일을 들으면 조의의 말로 받습니다.</span><span class="job">7조의 장례식장 점검 때 맞습니다.</span><q class="say">삼가 말씀드립니다. 여기서는 웃지 않으셔도 됩니다.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>왕</span></div><div class="txt"><b>왕대식</b><small>남 · 45 · 백일 클럽 회장, 3년 연속 신고왕</small><span class="who">의식을 좋아하고 체면을 지킵니다. 신고를 성실한 시민의 의무로 받들고, 신고할 때 의식처럼 제 이름을 먼저 댑니다. 신고한 사람을 피하지 않고 늘 직접 가서 알립니다.</span><span class="job">개선 중인 당신을 직접 찾아와 제보를 알립니다.</span><q class="say">본인 왕대식, 제보 한 건 올립니다. 원망은 받겠습니다.</q></div></li>
+</ul>
+</div>
+
+<div class="faction c-city" data-f="city">
+<h3>7구역 시민 <small>다섯</small></h3>
+<p>당신이 점검하고, 당신을 점검하는 이웃들.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>진</span></div><div class="txt"><b>진하나</b><small>여 · 25 · 행복부 위탁 여론조사원</small><span class="who">밝고 부지런하고 사람을 좋아합니다. 설문지에 '아니요' 칸이 없어서 물음을 늘 "그렇죠?"로 끝냅니다.</span><span class="job">여론조사 주간에 당신의 집과 단지로 설문을 받으러 옵니다.</span><q class="say">오늘도 행복하시죠? 그렇죠?</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>신</span></div><div class="txt"><b>신원석</b><small>남 · 33 · 서류상 없는 시민</small><span class="who">석 달 전부터 얼굴 인증이 안 되어 서류상 없는 사람이 되었습니다. 쿠폰도 못 받고, 신고도 못 하고, 신고도 안 당합니다. 처음엔 당황했지만 지금은 홀가분합니다.</span><span class="job">민원실 인증 창구 점검 때, 줄에서 밀려난 사람으로 말을 겁니다.</span><q class="say">괜찮아요, 저 지금 없는 사람이라서요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>한</span></div><div class="txt"><b>한가윤</b><small>여 · 22 · 꽃집 직원, 생활 동반자</small><span class="who">밝고 솔직하고 보듬의 궁합표를 믿습니다. 둘이 98% 맞는다는 표를 냉장고에 붙여 두고 표대로 저녁을 차립니다. 무엇을 고를 때 "보듬이 그러는데"로 시작합니다.</span><span class="job">어느 저녁, 짐 가방 하나를 들고 당신의 집 문 앞에 섭니다. 보듬이 배정한 동거인입니다.</span><q class="say">보듬이 그러는데 우리 둘 다 매운 거 못 먹는대. 그래서 오늘은 맑은 국!</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>유</span></div><div class="txt"><b>유시온</b><small>남 · 30 · 행복 광장 극장 배우</small><span class="who">매일 저녁 재연극에서 그날의 불순분자 역을 맡습니다. 무대에서 장난감 토마토를 맞고 야유를 받고, 끝나면 관객에게 고맙다고 합니다. 첫날 그는 당신을 연기했습니다.</span><span class="job">극이 끝난 뒤, 당신 역을 맡았던 배우로 인사하러 옵니다.</span><q class="say">어제 당신 역을 했어요. 고마워요, 덕분에 박수를 많이 받았어요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>고</span></div><div class="txt"><b>고다희</b><small>여 · 37 · 성우, 녹음실 운영</small><span class="who">털털하고 웃음이 많고 할 말은 합니다. 그런데 사람 많은 데서는 꼭 속삭이고, 말을 꺼내기 전에 "놀라지 마, 나야"를 붙입니다.</span><span class="job">길에서 속삭여 길을 묻는 사람으로 스칩니다.</span><q class="say">놀라지 마, 나야.</q></div></li>
+</ul>
+</div>
+  <p class="note" style="margin-top:1.6rem">인물 그림은 준비 중입니다. 등장인물은 전원 성인입니다. 당신의 성별은 자유이고, 로맨스는 원하실 때만 진전됩니다. 쿠폰이나 칭찬으로는 마음을 살 수 없습니다.</p>
+</section>
+
+<section class="sheet" id="start" data-form="안내 06 · 시작">
+  <h2>시작: 신고식 <small>인사 카드 한 장부터</small></h2>
+  <p>여섯 시 정각, 냉장고 문의 화면이 당신의 이름을 불렀습니다. 여덟 시 오십 분, 생활점검국 지하 2층의 7조 사무실에서 반장 주은솔이 '개선 중' 배지를 내밉니다. 신입 점검원 인사 카드를 한 번에 채워 보내면 적은 대로 당신이 정해집니다. 빈칸은 되묻지 않고 '미기재'로 둡니다. 전 직업에 따라 쓸모 하나와 꼬리표 하나가 붙습니다.</p>
+  <div class="card" aria-label="신입 점검원 인사 카드 양식 보기">
+    <h3>신입 점검원 인사 카드</h3>
+    <dl>
+      <dt>나이 / 성별</dt><dd>이름은 대화 프로필대로</dd>
+      <dt>전 직업</dt><dd>택배 기사, 대학원생…</dd>
+      <dt>가진 것</dt><dd>가방 속 물건, 쿠폰 몇 장…</dd>
+      <dt>기술</dt><dd></dd>
+      <dt>지원 동기</dt><dd></dd>
+    </dl>
+  </div>
+  <div class="first">
+    <h3>첫 장면</h3>
+    <p>보듬 31년, 1일째 아침 8시 50분. 7조 사무실에는 책상 다섯과 커피 머신 하나, 벽 화면의 둥근 말풍선이 있습니다. 흑갈색 단발을 귀 뒤로 넘긴 반장 주은솔이 남색 트렌치코트 주머니에서 노란 배지를 꺼냅니다. "왼쪽 가슴이요. 놀랄 거 없어요. 다들 한 번씩 했어요. 나도요." 옆 책상에서 하늘색 넥타이를 맨 방세찬이 벌떡 일어납니다. "첫날 축하해요! 그거 칭찬으로 보낼게요!"</p>
+  </div>
+</section>
+
+<section class="sheet" id="numbers" data-form="안내 07 · 숫자">
+  <h2>상태창의 숫자 다섯 <small>그리고 오늘의 불순분자</small></h2>
+  <p>응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 다섯 개가 적힙니다. 숫자는 이 줄에서만 셉니다. 이야기만 나누거나 말로만 약속해서는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다. 인물들은 숫자를 입에 올리지 않습니다.</p>
+  <p>상태창 맨 위에는 며칠째인지, 몇 턴째인지, 지금 몇 시 몇 분인지, 어디인지가 적힙니다. 가로줄 위는 그 턴의 일이고, 아래는 오래 남는 기록입니다.</p>
+  <div class="stats5">
+    <div class="stat c-team"><h4>모범 <small>시작 50</small></h4><p class="what">시민 등급의 숫자. 높으면 모범 시민, 낮으면 관찰 시민입니다.</p><dl><dt>오름</dt><dd>점검을 끝냄, 봉사와 캠페인, 신고</dd><dt>내림</dt><dd>표정 검문에 걸림, 규정 위반</dd></dl></div>
+    <div class="stat c-admin"><h4>의심 <small>시작 70</small></h4><p class="what">보듬이 당신을 얼마나 의심하는지. 시민에게는 보이지 않습니다. 높은 채로 아침을 맞으면 방송에 이름이 나옵니다.</p><dl><dt>내림</dt><dd>해명, 보증, 봉사, 무사히 넘긴 밤</dd><dt>오름</dt><dd>개선 중인 사람을 감쌈, 모임이 들킴</dd></dl></div>
+    <div class="stat c-city"><h4>쿠폰 <small>시작은 인사 카드대로</small></h4><p class="what">행복 쿠폰, 이 도시의 돈. 월급과 신고 포상으로 들어오고 끼니와 커피로 나갑니다.</p><dl><dt>들어옴</dt><dd>사흘마다 월급, 신고 포상</dd><dt>나감</dt><dd>끼니, 커피, 그 밖에 낸 만큼</dd></dl></div>
+    <div class="stat c-club"><h4>기운 <small>시작 80</small></h4><p class="what">몸과 마음의 힘. 낮으면 웃음이 굳습니다.</p><dl><dt>오름</dt><dd>먹고 쉬고 자기</dd><dt>내림</dt><dd>일, 밤샘, 검문 줄에 오래 서기</dd></dl></div>
+    <div class="stat wide c-admin"><h4>재교육 <small>시작 0</small></h4><p class="what">행복 연수원을 수료한 횟수. 세 번이면 평생 모범 시민입니다.</p></div>
+  </div>
+  <p class="cap">상태창 보기 (첫 장면)</p>
+  <code class="record">[1일째｜0턴｜08:50｜7조 사무실]
+[곁]: 주은솔 '만약에요, 커피부터.'｜방세찬 '첫날 축하해요!'
+[보듬]: 개선 중 배지는 왼쪽 가슴에 달아 주세요!
+[오늘의 불순분자]: 당신(기록 없음)
+[일감]: ① 인사 카드 쓰기 ② 자정까지 해명 ③ 첫 점검 따라가기
+━
+[신분]: (인사 카드 작성 전)
+[소지]: (인사 카드 작성 전)
+[몸]: 아침부터 조금 얼떨떨
+[스탯]: 모범 50｜의심 70｜쿠폰 30｜기운 80｜재교육 0
+[인연]: 주은솔🤔｜방세찬🙂
+[이정표]: 없음</code>
+  <p class="note" style="margin-top:.8rem">[보듬] 줄은 손목 밴드와 화면의 한마디, [오늘의 불순분자] 줄은 오늘 배지를 단 사람, [일감] 줄은 지금 할 수 있는 일, [이정표] 줄은 당신이 지나온 큰일입니다.</p>
+</section>
+
+<section class="sheet" id="bonds" data-form="안내 08 · 관계">
+  <h2>관계의 변화 <small>쿠폰으로는 안 됩니다</small></h2>
+  <p>상태창의 '[인연]' 줄에는 만난 사람마다 이모지가 하나씩 붙습니다. 그 사람이 당신을 보는 마음입니다. 처음엔 사람마다 다르게, 대개 경계나 탐색에서 시작합니다. 말이나 칭찬이나 쿠폰으로는 움직이지 않고, 같이 해명하거나 대신 감싸 주거나 비밀을 지켜 줄 때 한 칸씩 달라집니다. 하루에 한 칸까지입니다.</p>
+  <ol class="bonds"><li><span class="em">😡</span><span class="nm">적대</span></li><li><span class="em">😒</span><span class="nm">냉담</span></li><li><span class="em">🔒</span><span class="nm">경계</span></li><li><span class="em">🤔</span><span class="nm">탐색</span></li><li><span class="em">😐</span><span class="nm">중립</span></li><li><span class="em">🙂</span><span class="nm">호감</span></li><li><span class="em">🤝</span><span class="nm">신뢰</span></li><li><span class="em">😳</span><span class="nm">연모</span></li><li><span class="em">🥰</span><span class="nm">사랑</span></li></ol>
+  <p class="note">🗝️ 이 사람은 당신에게 숨겨 둔 얼굴을 보였습니다. 한 번 붙으면 떨어지지 않고, 연모 위로는 이 열쇠가 있어야 오릅니다.</p>
+  <code class="record">[인연]: 주은솔🤔｜방세찬🙂｜엄다온🤝🗝️</code>
+</section>
+
+<section class="sheet" id="play" data-form="안내 09 · 할 수 있는 일">
+  <h2>할 수 있는 일 <small>자정까지는 아직 시간이 있습니다</small></h2>
+  <ul class="todo">
+    <li><b>점검</b> 일감을 돌고 해명서를 씁니다.</li>
+    <li><b>신고와 보증</b> 누군가를 신고하거나, 감싸거나, 보증합니다. 내일 아침 방송에 누가 나올지는 오늘 당신이 한 일에 달렸습니다.</li>
+    <li><b>모임</b> 비밀 모임 다섯 가운데 하나에 들어갑니다.</li>
+    <li><b>연수원</b> 다녀옵니다. 가능하면 세 번은 피하세요.</li>
+    <li><b>사각지대</b> 지도에 없는 곳을 찾습니다.</li>
+    <li><b>쉼</b> 광장 극장의 저녁 공연, 장 보기, 노래방, 꽃집, 사무실의 커피 한 잔.</li>
+    <li><b>사람의 속</b> 스무 명에게는 저마다 숨겨 둔 얼굴이 있습니다. <a href="#bonds">관계 보기</a></li>
+  </ul>
+  <h3>엔딩</h3>
+  <p>엔딩은 열 가지입니다. 실패로 닿는 엔딩은 일찍도 오고, 나머지는 100턴쯤부터 열립니다. 조건은 직접 찾아 주세요.</p>
+  <h3>단축어 <small>입력창에 /를 쳐서 부릅니다</small></h3>
+  <dl class="cmd">
+    <dt>/요약</dt><dd>지금까지의 일과 현재 상황 정리</dd>
+    <dt>/사칭교정</dt><dd>AI가 내 대사나 행동을 대신 썼을 때</dd>
+    <dt>/해명점검</dt><dd>자정 해명까지 무엇이 남았나 보기</dd>
+    <dt>/민원넣기</dt><dd>보듬에게 민원을 넣고 답을 받기</dd>
+    <dt>/한걸음</dt><dd>전개가 너무 빠르거나 다들 너무 순할 때</dd>
+    <dt>/쉬어가기</dt><dd>사건 없이 한숨 돌리는 장면</dd>
+  </dl>
+  <h3>추천 설정</h3>
+  <ul class="life">
+    <li>울트라챗 1.0, 최대 출력량은 3배를 권장합니다. 상태창이 잘리면 더 올려 주세요.</li>
+    <li>답이 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</li>
+    <li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+    <li>대사는 "큰따옴표", 행동은 *별표*로 적어 주세요.</li>
+  </ul>
+</section>
+
+<section class="sheet enter" data-form="안내 10 · 입장">
+  <h2>아침 방송 듣기 <small>여섯 시 정각, 모든 화면이 켜집니다</small></h2>
+  <p>냉장고 문의 화면이 밝은 음악과 함께 켜졌습니다. 크랙에서 곧 공개합니다. 공개되면 이 단추가 열립니다.</p>
+  <span class="stamp" aria-disabled="true">공개 예정</span>
+</section>
+
+</main>
+
+<footer>
+  <p class="last">오늘도 반듯한 하루!</p>
+  <p>가상의 이야기입니다. 반듯시와 보듬, 행복부와 그 밖의 모든 단체는 지어낸 것이며 실존 인물, 기관, 단체, 사건과 관계없습니다. 등장인물은 전원 성인입니다. 제작 QuinnlyIRL.</p>
+  <p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+</footer>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),go=document.getElementById('goBtn'),clock=document.getElementById('clock'),you=document.getElementById('you');
+  var behind=document.querySelectorAll('header,nav,main,footer');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
+  var saved=null;try{saved=sessionStorage.getItem('suspect-in');}catch(e){}
+  if(saved===null){
+    lock(true);go.focus();
+    setTimeout(function(){clock.textContent='06:00';gate.classList.add('on');},still?0:900);
+  }
+  go.addEventListener('click',function(){
+    try{sessionStorage.setItem('suspect-in','1');}catch(e){}
+    clock.textContent='06:00';gate.classList.add('on');you.hidden=false;
+    go.disabled=true;go.textContent='출근합니다';
+    setTimeout(function(){gate.classList.add('out');},still?200:1300);
+    setTimeout(function(){lock(false);gate.classList.remove('out');},still?450:2100);
+  });
+  var btns=document.querySelectorAll('.filter button'),groups=document.querySelectorAll('.faction');
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
+    var f=this.getAttribute('data-f');
+    for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j]===this?'true':'false');}
+    for(var k=0;k<groups.length;k++){groups[k].hidden=!(f==='all'||groups[k].getAttribute('data-f')===f);}
+  });}
+})();
+</script>
+</body>
+</html>
